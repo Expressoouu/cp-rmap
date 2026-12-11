@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CP Roadmap
 
-## Getting Started
+A checklist for going from Codeforces Candidate Master to Master. Each topic is split into the problem patterns that come up in contests, with practice problems from CSES, Codeforces, LeetCode, AtCoder and SPOJ.
 
-First, run the development server:
+- 87 topics and 442 problems. Topics tagged **Master** cover 2100+ material.
+- Tick a problem when you solve it. Progress is saved in your browser's localStorage.
+- A GitHub-style heatmap shows solves per day for the last year, plus current and best streaks.
+- Search, hide solved problems, and light/dark theme.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run
+
+```sh
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site in ./out
+npm test        # heatmap and streak tests
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The build is a static export, so `out/` can be hosted anywhere (Vercel, GitHub Pages, Netlify).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing the roadmap
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All topics and problems are in [`app/roadmap.ts`](app/roadmap.ts). A problem is `[name, ref]`, where `ref` is one of:
 
-## Learn More
+| ref | links to |
+|---|---|
+| `cses:1646` | CSES task 1646 |
+| `cf:1201C` | Codeforces problem 1201C |
+| `lc:two-sum` | LeetCode problem by slug |
+| `ac:dp_a` | AtCoder DP contest task |
+| full URL | that page |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Progress is keyed by `ref`. Reordering or adding topics keeps existing ticks, but changing a problem's `ref` resets its tick.
